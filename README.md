@@ -120,23 +120,86 @@ Si NO lo quieres:
 1. Elimina `"engram@engram": true` de `enabledPlugins` en `~/.claude/settings.json`
 2. Elimina el bloque `extraKnownMarketplaces.engram` del mismo archivo
 
-#### ¿Conservar Superpowers? (opcional)
+#### ¿Conservar Superpowers? (recomendado: SÍ)
 
-Superpowers proporciona un sistema completo de skills de workflow: TDD, debugging sistemático, brainstorming, escritura de planes, ejecución de planes, code review, y más. Es independiente de gentle-ai y mantenido por la misma comunidad.
+Superpowers proporciona un sistema completo de skills de workflow: TDD, debugging sistemático, brainstorming, escritura de planes, ejecución de planes, code review, y más. Es independiente de gentle-ai y mantenido por la misma comunidad. **Se recomienda conservarlo** — aporta mucho valor sin ninguna dependencia de gentle-ai.
 
 - **SÍ quiero conservarlo**: no hagas nada, el plugin sigue activo sin gentle-ai.
 - **NO lo quiero**: elimina `"superpowers@claude-plugins-official": true` de `enabledPlugins`.
 
-#### ¿Conservar Context7? (opcional)
+#### ¿Conservar Context7? (recomendado: SÍ)
 
-Context7 proporciona documentación actualizada de librerías (Laravel, Vue, React, etc.) que Claude puede consultar en tiempo real durante el desarrollo.
+Context7 proporciona documentación actualizada de librerías (Laravel, Vue, React, etc.) que Claude puede consultar en tiempo real durante el desarrollo. **Se recomienda conservarlo** — evita que Claude use documentación desactualizada de su entrenamiento.
 
 - **SÍ quiero conservarlo**: no hagas nada.
 - **NO lo quiero**: elimina `"context7@claude-plugins-official": true` de `enabledPlugins`.
 
+#### ¿Conservar claude-md-management? (recomendado: SÍ)
+
+Permite crear, auditar y mejorar archivos `CLAUDE.md` desde Claude Code. Útil cuando configuras nuevos proyectos o actualizas instrucciones del equipo.
+
+- **SÍ quiero conservarlo**: no hagas nada.
+- **NO lo quiero**: elimina `"claude-md-management@claude-plugins-official": true` de `enabledPlugins`.
+
+#### ¿Conservar code-review? (recomendado: SÍ)
+
+Añade un skill de revisión de PRs con checklist estructurado. Aunque es puntual, es útil cada vez que abres un PR importante.
+
+- **SÍ quiero conservarlo**: no hagas nada.
+- **NO lo quiero**: elimina `"code-review@claude-plugins-official": true` de `enabledPlugins`.
+
+#### ¿Conservar frontend-design? (recomendado: SÍ)
+
+Proporciona skills de diseño UI/UX (adapt, animate, arrange, colorize, etc.) instalados como symlinks en `~/.claude/skills/` apuntando a `~/.agents/skills/`. Útil si trabajas con interfaces de usuario.
+
+- **SÍ quiero conservarlo**: no hagas nada.
+- **NO lo quiero**:
+  1. Elimina `"frontend-design@claude-code-plugins": true` de `enabledPlugins`.
+  2. Elimina los symlinks huérfanos que quedarían en `~/.claude/skills/`:
+     ```bash
+     find ~/.claude/skills -maxdepth 1 -type l | xargs rm
+     ```
+
+#### ¿Conservar skill-creator? (recomendado: SÍ)
+
+Permite crear nuevos skills personalizados desde Claude Code. Si alguna vez quieres añadir un workflow propio al sistema, este plugin lo facilita.
+
+- **SÍ quiero conservarlo**: no hagas nada.
+- **NO lo quiero**: elimina `"skill-creator@claude-plugins-official": true` de `enabledPlugins`.
+
+#### ¿Conservar typescript-lsp? (opcional)
+
+Proporciona análisis estático de TypeScript en tiempo real. Útil en proyectos TypeScript puros. En proyectos PHP/Laravel con algo de Vue/JS puede ser prescindible.
+
+- **SÍ quiero conservarlo**: no hagas nada.
+- **NO lo quiero**: elimina `"typescript-lsp@claude-plugins-official": true` de `enabledPlugins`.
+
 ### Paso 4 — Limpiar plugins que no quieres
 
-Edita `~/.claude/settings.json` y ajusta `enabledPlugins` a lo que quieras conservar. Ejemplo mínimo (solo Engram):
+Edita `~/.claude/settings.json` y ajusta `enabledPlugins` a lo que quieras conservar.
+
+**Configuración recomendada** (todo excepto typescript-lsp si no usas TypeScript):
+
+```json
+{
+  "enabledPlugins": {
+    "engram@engram": true,
+    "superpowers@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": true,
+    "code-review@claude-plugins-official": true,
+    "frontend-design@claude-code-plugins": true,
+    "skill-creator@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "engram": {
+      "source": { "source": "github", "repo": "Gentleman-Programming/engram" }
+    }
+  }
+}
+```
+
+**Configuración mínima** (solo Engram):
 
 ```json
 {
