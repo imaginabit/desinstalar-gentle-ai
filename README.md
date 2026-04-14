@@ -303,6 +303,41 @@ rm -rf ~/.config/gga
 
 ---
 
+## Verificación post-desinstalación
+
+Ejecuta estos comandos para confirmar que todo quedó limpio:
+
+```bash
+# Binario eliminado
+which gentle-ai  # debe estar vacío
+
+# Directorio de estado eliminado
+ls ~/.gentle-ai 2>/dev/null || echo "OK — eliminado"
+
+# Skills SDD eliminadas (si elegiste eliminarlas)
+ls ~/.claude/skills/sdd-* 2>/dev/null || echo "OK — eliminadas"
+
+# Hook rtk eliminado (si elegiste eliminarlo)
+ls ~/.claude/hooks/rtk-rewrite.sh 2>/dev/null || echo "OK — eliminado"
+
+# Bloques gentle-ai en CLAUDE.md (solo debe quedar engram-protocol si conservas Engram)
+grep -n "gentle-ai:" ~/.claude/CLAUDE.md
+```
+
+---
+
+## Skill de desinstalación para Claude Code
+
+Si usas Claude Code, hay una skill disponible que guía el proceso de desinstalación de forma interactiva, paso a paso con confirmaciones:
+
+```
+~/.claude/skills/uninstall-gentle-ai/SKILL.md
+```
+
+Para usarla, simplemente dile a Claude: **"quiero desinstalar gentle-ai"** y seguirá el proceso contigo.
+
+---
+
 ## Resumen rápido — desinstalación mínima
 
 ```bash
